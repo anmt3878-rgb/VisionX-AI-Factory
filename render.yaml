@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: visionx-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: demo
+      - key: CORS_ORIGINS
+        value: https://anmt3878-rgb.github.io
+      - key: DATABASE_PATH
+        value: ./data/visionx.db
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: AI_TIMEOUT_SECONDS
+        value: "45"
