@@ -1,27 +1,28 @@
-# VisionX backend (Milestone 1)
+# VisionX backend (early prototype)
 
 This service currently provides:
 - Health check
 - Project intake and SQLite persistence
-- Task records
-- AI-assisted project planning through an OpenAI-compatible chat-completions endpoint
+- AI-assisted project planning
+- AI-generated starter source files saved against a project task
+- ZIP download of generated starter source files
 
-It does **not** generate source code, run code, test applications, or deploy customer projects yet.
+## Important limitations
+
+The generated source is an initial draft. The backend does **not** execute generated code, run automated tests, perform a security audit, or deploy customer applications. Never treat generated code as production-ready without review and testing.
+
+Do not add code execution until isolated disposable sandboxes, strict CPU/memory/time limits, network controls, secret isolation, and approval gates are implemented.
 
 ## Run locally
 
 1. Create a virtual environment and install `requirements.txt`.
-2. Copy `.env.example` to `.env` and set environment variables in your shell or hosting provider.
+2. Set `AI_BASE_URL`, `AI_API_KEY`, and `AI_MODEL` in your shell or hosting provider.
 3. Start with `uvicorn app.main:app --reload` from this folder.
 4. Open `/docs` for the interactive API documentation.
 
 For Docker, build from the repository root with:
 `docker build -f backend/Dockerfile -t visionx-api backend`
 
-## AI provider
+## Before public launch
 
-Set `AI_BASE_URL`, `AI_API_KEY`, and `AI_MODEL` on the server. Never put real keys in GitHub, browser JavaScript, or chat messages. The project intake endpoints work without an AI key; plan generation returns HTTP 503 until a provider is configured.
-
-## Important before public launch
-
-This is an early development API, not production-ready. Before exposing it publicly, add user authentication, per-user data ownership, rate limits, request quotas, audit logs, database migrations/backups, monitoring, and stricter deployment configuration. Do not add code execution until isolated disposable sandboxes, resource limits, network controls, and approval gates are implemented.
+This is not production-ready. Add authentication, per-user project ownership, rate limits, request quotas, durable PostgreSQL storage and backups, monitoring, abuse protection, and stricter deployment configuration. Generated files are limited to text-based source formats and are not executed by this API.
