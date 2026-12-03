@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Turn your software idea into a build plan with VisionX AI Factory.">
+  <title>VisionX AI Factory — Build something extraordinary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">V<span>✳</span></span><span>vision<span class="brand-light">x</span><small>AI FACTORY</small></span></a>
+      <button class="new-project" id="newProjectBtn"><span>＋</span> New project</button>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#workspace"><span>◫</span> Overview</a>
+      <a class="nav-item" href="#projects"><span>▤</span> My projects <span class="nav-count" id="projectCount">0</span></a>
+      <a class="nav-item" href="#how"><span>⌘</span> How it works</a>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Your idea. Our AI team.</strong><p>Plan, build, test and prepare your next product.</p><a href="#how">Explore the process ↗</a></div>
+        <div class="profile"><div class="avatar">G</div><div><strong>Guest workspace</strong><small>Starter preview</small></div><span class="dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="workspace">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div><div class="top-actions"><span class="status-dot"></span><span class="status-text">Product preview</span><button class="upgrade" id="learnBtn">Explore VisionX <span>↗</span></button></div></header>
+
+      <section class="hero">
+        <div class="eyebrow"><span class="spark">✳</span> YOUR AI SOFTWARE TEAM</div>
+        <h1>Big ideas deserve<br><span class="gradient-text">to be built.</span></h1>
+        <p class="hero-copy">Describe what you want to create. VisionX turns your idea into a clear software project plan, ready for the build process.</p>
+        <div class="trust-row"><span><i>✓</i> From idea to delivery plan</span><span><i>✓</i> Websites, apps & platforms</span><span><i>✓</i> Your project, clearly tracked</span></div>
+      </section>
+
+      <section class="composer-wrap" id="create">
+        <div class="composer">
+          <div class="composer-top"><div><span class="live-dot"></span><span class="composer-label">START A NEW PROJECT</span></div><span class="secure-label">✧ Built around your idea</span></div>
+          <label class="sr-only" for="ideaInput">Describe your software idea</label>
+          <textarea id="ideaInput" rows="3" placeholder="I want to build a ride-sharing app with a passenger app, driver app, live maps and an admin dashboard..."></textarea>
+          <div class="composer-footer"><div class="type-pills"><button class="type-pill selected" data-type="Website">▧ Website</button><button class="type-pill" data-type="Mobile app">▣ Mobile app</button><button class="type-pill" data-type="Web platform">◫ Web platform</button><button class="type-pill" data-type="Other">✳ Other</button></div><button class="primary-btn" id="createBtn">Create project plan <span>→</span></button></div>
+        </div>
+        <div class="composer-note"><span>✦</span> No technical knowledge needed. Start with a simple description.</div>
+      </section>
+
+      <section class="examples">
+        <div class="section-heading"><div><div class="eyebrow muted">GET INSPIRED</div><h2>What will you create?</h2></div><span class="heading-note">Choose an idea to get started</span></div>
+        <div class="example-grid">
+          <button class="example-card" data-prompt="Build an online store with product pages, shopping cart, secure checkout, customer accounts and an admin dashboard."><span class="example-icon purple">▣</span><span class="example-title">E-commerce store</span><span class="example-desc">Products, checkout & orders</span><span class="example-arrow">↗</span></button>
+          <button class="example-card" data-prompt="Build a ride-sharing platform with passenger and driver apps, live location, trip management and an admin dashboard."><span class="example-icon orange">⌁</span><span class="example-title">Ride-sharing platform</span><span class="example-desc">Passenger, driver & admin</span><span class="example-arrow">↗</span></button>
+          <button class="example-card" data-prompt="Build a social network with user profiles, posts, image sharing, comments, likes, messaging and moderation tools."><span class="example-icon blue">◎</span><span class="example-title">Social network</span><span class="example-desc">Profiles, posts & messaging</span><span class="example-arrow">↗</span></button>
+          <button class="example-card" data-prompt="Build a business management system with staff accounts, customers, invoices, reports, roles and an admin dashboard."><span class="example-icon green">▤</span><span class="example-title">Business software</span><span class="example-desc">Teams, workflows & reports</span><span class="example-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="projects-section" id="projects"><div class="section-heading"><div><div class="eyebrow muted">YOUR WORKSPACE</div><h2>Recent projects</h2></div><span class="project-total" id="projectTotal">0 projects</span></div><div class="empty-state" id="emptyState"><div class="empty-art"><span>✳</span><i></i><b></b></div><strong>Your next big thing starts here.</strong><p>Projects you create will appear in this space.</p><button class="text-btn" id="emptyCreate">Start your first project →</button></div><div class="project-list" id="projectList"></div></section>
+
+      <section class="how-section" id="how"><div class="eyebrow muted">THE VISIONX WORKFLOW</div><h2>From first thought<br>to finished product.</h2><div class="steps"><div class="step"><span>01</span><div class="step-icon">✎</div><h3>Describe</h3><p>Tell us what you want to build in your own words.</p></div><div class="step"><span>02</span><div class="step-icon">⌘</div><h3>Plan</h3><p>Turn your idea into features, milestones and a technical plan.</p></div><div class="step"><span>03</span><div class="step-icon">⚙</div><h3>Build & test</h3><p>AI development agents will create and check the software.</p></div><div class="step"><span>04</span><div class="step-icon">↗</div><h3>Deliver</h3><p>Prepare the tested project, source files and deployment.</p></div></div></section>
+      <footer><a class="footer-brand" href="#">VISION<span>X</span></a><span>Build beyond the ordinary.</span><span>© 2026 VisionX AI Factory</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
