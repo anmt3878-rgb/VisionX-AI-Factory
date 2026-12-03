@@ -31,3 +31,9 @@ This initial milestone is a static web prototype. Open `index.html` in a browser
 ## Important
 
 The current interface is a prototype. It does not yet generate or deploy real customer software.
+
+## Backend milestone 1
+
+A FastAPI backend now lives in `backend/`. It supports project intake, SQLite persistence, task records, health checks, and optional AI-assisted planning through an OpenAI-compatible API. See `backend/README.md` for setup.
+
+This is an early API foundation only. It does not yet generate, execute, test, or deploy software projects, and it must not be exposed publicly until authentication, quotas, and production security controls are added.
